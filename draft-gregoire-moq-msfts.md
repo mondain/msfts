@@ -96,7 +96,7 @@ An MSFTS track carries whole TS source packets, either 188 or 192 octets
 each. It serves a subscriber that feeds equipment expecting a transport
 stream, for example an Integrated Receiver Decoder (IRD).
 
-This document describes version 3 of the MSFTS packaging format.
+This document describes version 4 of the MSFTS packaging format.
 
 # MSF Extension {#msf-extension}
 
@@ -241,10 +241,9 @@ joins a live track at the beginning of a Group can then decode from the first
 Object. When the PAT and the PMT immediately precede the random access point,
 the Group SHOULD start with them. Null packets, DVB SI packets, and packets of
 other PIDs are not PSI; a Group that starts at the PAT or PMT cannot carry
-them before the random access point. A
-publisher SHOULD also provide the PAT and the PMT in the catalog
-({{init-data}}), so that a joining subscriber can pass them to the receiver
-before the first Object.
+them before the random access point. A publisher SHOULD also provide the PAT
+and the PMT in the catalog ({{init-data}}), so that a joining subscriber can
+pass them to the receiver before the first Object.
 
 ## Source Handling and Carriage Modes {#carriage-modes}
 
@@ -358,8 +357,9 @@ Groups MUST signal it by setting the discontinuity_indicator bit
 ({{ISO138181}}, Section 2.4.3.5) in the adaptation field of the first TS
 packet carrying PCR in the new Group. These rules apply to the discontinuities
 that a publisher introduces, except for packet loss and the resulting discard
-in the unmodified modes as described below. In the unmodified modes, a discontinuity in the source,
-such as a loss before the publisher, reaches the subscriber unchanged.
+in the unmodified modes as described below. In the unmodified modes, a
+discontinuity in the source, such as a loss before the publisher, reaches the
+subscriber unchanged.
 
 In an unmodified mode, a publisher that loses source packets after receiving
 them MUST start a new Group at the first packet after the loss. It MUST NOT
