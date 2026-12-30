@@ -23,17 +23,17 @@ publisher and a subscriber follow to carry the packet stream.
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-gregoire-moq-msfts.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1049,11 +1049,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">MOQT MPEG-2 TS Packaging</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Gregoire &amp; Simon</td>
-<td class="center">Expires 23 May 2027</td>
+<td class="center">Expires 3 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1066,12 +1066,12 @@ svg {
 <dd class="internet-draft">draft-gregoire-moq-msfts-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-19" class="published">19 November 2026</time>
+<time datetime="2026-12-30" class="published">30 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-23">23 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-03">3 July 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1128,7 +1128,7 @@ publisher and a subscriber follow to carry the packet stream.<a href="#section-a
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 23 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 3 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1318,7 +1318,7 @@ timelines, and the alternate rendition switching of MSF.<a href="#section-1-1" c
 <p id="section-1-2">An MSFTS track carries whole TS source packets, either 188 or 192 octets
 each. It serves a subscriber that feeds equipment expecting a transport
 stream, for example an Integrated Receiver Decoder (IRD).<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">This document describes version 3 of the MSFTS packaging format.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-3">This document describes version 4 of the MSFTS packaging format.<a href="#section-1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="msf-extension">
@@ -1505,10 +1505,9 @@ joins a live track at the beginning of a Group can then decode from the first
 Object. When the PAT and the PMT immediately precede the random access point,
 the Group <span class="bcp14">SHOULD</span> start with them. Null packets, DVB SI packets, and packets of
 other PIDs are not PSI; a Group that starts at the PAT or PMT cannot carry
-them before the random access point. A
-publisher <span class="bcp14">SHOULD</span> also provide the PAT and the PMT in the catalog
-(<a href="#init-data" class="auto internal xref">Section 6.12</a>), so that a joining subscriber can pass them to the receiver
-before the first Object.<a href="#section-5.2-3" class="pilcrow">¶</a></p>
+them before the random access point. A publisher <span class="bcp14">SHOULD</span> also provide the PAT
+and the PMT in the catalog (<a href="#init-data" class="auto internal xref">Section 6.12</a>), so that a joining subscriber can
+pass them to the receiver before the first Object.<a href="#section-5.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="carriage-modes">
@@ -1645,8 +1644,9 @@ Groups <span class="bcp14">MUST</span> signal it by setting the discontinuity_in
 (<span>[<a href="#ISO138181" class="cite xref">ISO138181</a>]</span>, Section 2.4.3.5) in the adaptation field of the first TS
 packet carrying PCR in the new Group. These rules apply to the discontinuities
 that a publisher introduces, except for packet loss and the resulting discard
-in the unmodified modes as described below. In the unmodified modes, a discontinuity in the source,
-such as a loss before the publisher, reaches the subscriber unchanged.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
+in the unmodified modes as described below. In the unmodified modes, a
+discontinuity in the source, such as a loss before the publisher, reaches the
+subscriber unchanged.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
 <p id="section-5.4-3">In an unmodified mode, a publisher that loses source packets after receiving
 them <span class="bcp14">MUST</span> start a new Group at the first packet after the loss. It <span class="bcp14">MUST NOT</span>
 modify a packet to signal the loss. When <code>mpeg2tsRandomAccess</code> is true, the
@@ -1716,12 +1716,12 @@ fields, delta updates, and authorization. A parser <span class="bcp14">MUST</spa
 not understand.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-2">Several track fields copy values from the PSI of the source:
 <code>mpeg2tsProgramNumber</code>, <code>mpeg2tsPcrPid</code>, <code>mpeg2tsEsPid</code>, <code>mpeg2tsSiPids</code>, and
-<code>mpeg2tsScte35Pid</code>. MSF does not allow the fields of a declared track to
-change (<span>[<a href="#MSF" class="cite xref">MSF</a>]</span>, Section 5.3). For the advisory fields, the PSI in the packets
-takes precedence, and the publisher <span class="bcp14">MAY</span> leave the catalog unchanged when the
-PSI changes. When the PSI changes <code>mpeg2tsEsPid</code> or <code>mpeg2tsProgramNumber</code>,
-the publisher <span class="bcp14">MUST</span> publish a new track that carries the new value and remove
-the old track.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<code>mpeg2tsScte35Pid</code>. For the advisory fields, the PSI in the packets takes
+precedence, and the publisher <span class="bcp14">MAY</span> leave the catalog unchanged when the PSI
+changes. When the PSI changes <code>mpeg2tsEsPid</code> or <code>mpeg2tsProgramNumber</code>, the
+publisher <span class="bcp14">MUST</span> publish the new value in the catalog, for example with an MSF
+"update" operation (<span>[<a href="#MSF" class="cite xref">MSF</a>]</span>, Section 5.3), before it publishes Objects that
+carry it.<a href="#section-6-2" class="pilcrow">¶</a></p>
 <div id="track-fields">
 <section id="section-6.1">
         <h3 id="name-track-object-fields">
@@ -1816,8 +1816,12 @@ defines for an mpeg2ts track.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
           </tbody>
         </table>
 </div>
-<p id="section-6.1-3"><a href="#init-data" class="auto internal xref">Section 6.12</a> describes how an mpeg2ts track uses the MSF <code>initRef</code> and
-<code>initDataList</code> fields.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.1-3">This document extends the table of required fields in <span>[<a href="#MSF" class="cite xref">MSF</a>]</span>, Section
+5.2.4.1, for the "mpeg2ts" packaging. Every mpeg2ts track requires
+<code>mpeg2tsMode</code> and <code>mpeg2tsPacketSize</code>, regardless of its <code>role</code>. A track in
+the "es-packets" mode also requires <code>mpeg2tsEsPid</code>.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.1-4"><a href="#init-data" class="auto internal xref">Section 6.12</a> describes how an mpeg2ts track uses the MSF <code>initRef</code> and
+<code>initDataList</code> fields.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="mpeg2ts-mode">
@@ -2122,7 +2126,7 @@ afterwards.<a href="#section-6.12-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-7.1-2">
 <pre>
 {
-  "version": "draft-01",
+  "version": "draft-02",
   "generatedAt": 1746104606044,
   "tracks": [
     {
@@ -2156,7 +2160,7 @@ four-octet prefix <code>mpeg2tsTimestampMode</code> interprets.<a href="#section
 <div class="lang-json sourcecode" id="section-7.2-2">
 <pre>
 {
-  "version": "draft-01",
+  "version": "draft-02",
   "generatedAt": 1746104606044,
   "tracks": [
     {
@@ -2191,7 +2195,7 @@ tracks share a namespace.<a href="#section-7.3-1" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-7.3-2">
 <pre>
 {
-  "version": "draft-01",
+  "version": "draft-02",
   "generatedAt": 1746104606044,
   "tracks": [
     {
@@ -2244,7 +2248,7 @@ packet, 376 octets in total. The example shortens its Base64 encoding.<a href="#
 <div class="lang-json sourcecode" id="section-7.4-2">
 <pre>
 {
-  "version": "draft-01",
+  "version": "draft-02",
   "generatedAt": 1746104606044,
   "tracks": [
     {
@@ -2290,7 +2294,7 @@ naming a reference program includes the PAT and every PMT in that data
 <div class="lang-json sourcecode" id="section-7.5-3">
 <pre>
 {
-  "version": "draft-01",
+  "version": "draft-02",
   "generatedAt": 1746104606044,
   "tracks": [
     {
@@ -2326,7 +2330,7 @@ differ. A subscriber that switches between them follows <a href="#switching" cla
 <div class="lang-json sourcecode" id="section-7.6-2">
 <pre>
 {
-  "version": "draft-01",
+  "version": "draft-02",
   "generatedAt": 1746104606044,
   "tracks": [
     {
@@ -2379,7 +2383,7 @@ tracks that carry the program signaling.<a href="#section-7.7-1" class="pilcrow"
 <div class="breakable lang-json sourcecode" id="section-7.7-2">
 <pre>
 {
-  "version": "draft-01",
+  "version": "draft-02",
   "generatedAt": 1746104606044,
   "tracks": [
     {
@@ -2580,7 +2584,7 @@ reference.<a href="#section-11-1" class="pilcrow">¶</a></p>
 <dd class="break"></dd>
 <dt id="MSF">[MSF]</dt>
         <dd>
-<span class="refAuthor">Law, W.</span> and <span class="refAuthor">S. Nandakumar</span>, <span class="refTitle">"MOQT Streaming Format"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-moq-msf-01</span>, <time datetime="2026-06-02" class="refDate">2 June 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-msf-01">https://datatracker.ietf.org/doc/html/draft-ietf-moq-msf-01</a>&gt;</span>. </dd>
+<span class="refAuthor">Law, W.</span> and <span class="refAuthor">S. Nandakumar</span>, <span class="refTitle">"MOQT Streaming Format"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-moq-msf-02</span>, <time datetime="2026-11-15" class="refDate">15 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-moq-msf-02">https://datatracker.ietf.org/doc/html/draft-ietf-moq-msf-02</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
@@ -2609,7 +2613,7 @@ reference.<a href="#section-11-1" class="pilcrow">¶</a></p>
 <dd class="break"></dd>
 <dt id="MOQMPEGTS">[MOQMPEGTS]</dt>
         <dd>
-<span class="refAuthor">Curley, L.</span>, <span class="refTitle">"MoQ MPEG-TS Catalog Extension"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-lcurley-moq-mpegts-00</span>, <time datetime="2026-09-24" class="refDate">24 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-lcurley-moq-mpegts-00">https://datatracker.ietf.org/doc/html/draft-lcurley-moq-mpegts-00</a>&gt;</span>. </dd>
+<span class="refAuthor">Curley, L.</span>, <span class="refTitle">"MoQ MPEG-TS Catalog Extension"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-lcurley-moq-mpegts-01</span>, <time datetime="2026-12-08" class="refDate">8 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-lcurley-moq-mpegts-01">https://datatracker.ietf.org/doc/html/draft-lcurley-moq-mpegts-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="SCTE35Timeline">[SCTE35Timeline]</dt>
         <dd>
