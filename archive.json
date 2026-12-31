@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-19T05:25:23.560016+00:00",
+  "timestamp": "2026-12-31T04:38:54.290976+00:00",
   "repo": "mondain/msfts",
   "labels": [
     {
@@ -2126,6 +2126,32 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 52,
+      "id": "PR_kwDOSP8_WM8AAAABbkPu0Q",
+      "title": "Raise the packaging format version to 4",
+      "url": "https://github.com/mondain/msfts/pull/52",
+      "state": "OPEN",
+      "author": "mondain",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Prepares the draft for publication as -03.\n\n- The introduction now says version 4 of the packaging format. Each published revision has raised this number (1 in -00, 2 in -01, 3 in -02), and `main` has new normative rules since -02: random access boundaries, loss handling in the unmodified modes, multiplex initialization data, and required catalog fields.\n- Two paragraphs, in Group Boundaries and Joining and in PCR and Timing, are reflowed to 78 columns with no wording changes.\n\nValidation: `make latest lint` and `make idnits idnits_mode=forgive-checklist` both pass. idnits reports 3 warnings and 1 comment, the same counts as on `main`.",
+      "createdAt": "2026-12-30T15:00:49Z",
+      "updatedAt": "2026-12-30T15:01:10Z",
+      "baseRepository": "mondain/msfts",
+      "baseRefName": "main",
+      "baseRefOid": "32ed4524cf3f53521cfed511c42f5836b4c2601d",
+      "headRepository": "mondain/msfts",
+      "headRefName": "docs/format-version-4",
+      "headRefOid": "e7a89e2bf54546a30e4a9071d1ae324afc04178c",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
